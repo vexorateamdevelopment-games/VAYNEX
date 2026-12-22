@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#080B14">
+<title>VEXORA | Play Beyond Limits</title>
+<link rel="icon" href="logo.png" type="image/png">
+<script src="early.js"></script>
+<noscript><link rel="stylesheet" href="noscript.css"></noscript>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="preloader.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<!-- PRELOADER -->
+<div class="vx-pre" id="vxPre" data-name="VEXORA" aria-hidden="true">
+    <div class="vx-bg"></div>
+    <div class="vx-streaks"><span></span><span></span><span></span><span></span><span></span></div>
+    <canvas class="vx-fx" id="vxFx"></canvas>
+
+    <div class="vx-stage">
+        <div class="vx-logo-wrap">
+            <div class="vx-halo"></div>
+            <img class="vx-logo" src="logo.png" alt="">
+            <div class="vx-sheen"></div>
+            <img class="vx-reflect" src="logo.png" alt="">
+        </div>
+
+        <h2 class="vx-name"></h2>
+        <div class="vx-rule"></div>
+        <p class="vx-slogan">SPEED BEYOND LIMITS</p>
+
+        <div class="vx-load" id="vxLoad">
+            <div class="vx-track"><i class="vx-fill"></i><i class="vx-head"></i></div>
+            <div class="vx-row"><span id="vxLabel">INITIALIZING</span><b id="vxPct">0%</b></div>
+        </div>
+    </div>
+
+    <div class="vx-beam"></div>
+    <div class="vx-flash"></div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="#" class="logo" data-act="home"><img src="logo.png" alt="Vexora logo"><span>VEXORA</span></a>
+    <nav>
+        <a href="#" data-act="home">Home</a>
+        <a href="#games" data-act="home">Discover</a>
+        <a href="#categories" data-act="home">Categories</a>
+        <a href="#about" data-act="home">About Us</a>
+    </nav>
+    <button class="search-icon" aria-label="Search" data-act="search">⌕</button>
+</header>
+
+<main id="homePage">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">WELCOME TO VEXORA</span>
+            <h1>YOUR NEXT<br><span>ADVENTURE</span><br>STARTS HERE.</h1>
+            <p>Discover incredible games. Experience new worlds. Play without limits. Welcome to your ultimate gaming destination.</p>
+            <div class="hero-buttons">
+                <button class="primary-button" data-act="games">Explore Games ↗</button>
+            </div>
+            <div class="hero-stats">
+                <div><strong id="gameCount">0</strong><small>GAMES</small></div>
+                <div><strong>∞</strong><small>ADVENTURES</small></div>
+                <div><strong>100%</strong><small>GAMING</small></div>
+            </div>
+        </div>
+
+        <div class="hero-art" id="heroArt">
+            <div class="floor"></div>
+            <div class="hero-glow"></div>
+            <div class="hero-orbit o1"></div>
+            <div class="hero-orbit o2"></div>
+            <img src="logo.png" alt="Vexora" class="hero-logo">
+            <div class="floating-tag t1">⚡ NEXT LEVEL</div>
+            <div class="floating-tag t2">GAME ON!</div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section reveal" id="categories">
+        <span class="eyebrow">EXPLORE YOUR STYLE</span>
+        <h2>Game Categories</h2>
+        <div class="category-list">
+            <button class="category active" data-category="All">All Games</button>
+            <button class="category" data-category="Action">⚔ Action</button>
+            <button class="category" data-category="Adventure">🌍 Adventure</button>
+            <button class="category" data-category="Racing">🏎 Racing</button>
+            <button class="category" data-category="Survival">🔥 Survival</button>
+            <button class="category" data-category="Sports">🏆 Sports</button>
+            <button class="category" data-category="Puzzle">🧩 Puzzle</button>
+            <button class="category" data-category="Other">✨ Other</button>
+        </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="games-section reveal" id="games">
+        <div class="games-heading">
+            <div>
+                <span class="eyebrow">YOUR GAMING DESTINATION</span>
+                <h2>Discover Games<span class="blue-dot">.</span></h2>
+            </div>
+            <div class="game-tools">
+                <input id="search" type="search" placeholder="⌕ Search games...">
+                <select id="sort">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="az">A - Z</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">🎮</div>
+            <h3 id="emptyTitle">Games coming soon!</h3>
+            <p id="emptyText">We're getting the first games ready. Check back soon.</p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <div class="about-heading reveal">
+            <span class="eyebrow">THE MINDS BEHIND THE MOVEMENT</span>
+            <h2>Built on a Vision<span class="blue-dot">.</span></h2>
+            <p>Two co-founders. One shared ambition. A platform driven by creativity, technology and gaming.</p>
+        </div>
+
+        <div class="about-intro reveal">
+            <img src="logo.png" alt="" class="intro-mark">
+            <div>
+                <span class="eyebrow">MORE THAN A GAMING PLATFORM</span>
+                <h3>We are here to create what comes next.</h3>
+                <p>VEXORA is an independent gaming platform founded by Rishit Ravi and Prashant Kumar. What began as a shared interest in gaming and technology is becoming a creative journey focused on building games and bringing new experiences to players.</p>
+                <p>As co-founders, we share the vision of growing VEXORA into a place where ideas become playable experiences and creativity has room to move beyond limits.</p>
+            </div>
+        </div>
+
+        <div class="founders-heading reveal">
+            <span class="eyebrow">THE FOUNDING TEAM</span>
+            <h3>Meet the Co-Founders</h3>
+        </div>
+
+        <div class="founders-grid">
+            <article class="founder-card reveal">
+                <div class="founder-topline"><span>01 / FOUNDING TEAM</span><b>CO-FOUNDER</b></div>
+                <div class="founder-avatar"><span>RR</span></div>
+                <h3>Rishit Ravi</h3>
+                <p class="founder-role">Co-Founder of VEXORA</p>
+                <p class="founder-bio">Building VEXORA with a passion for gaming, technology and turning ambitious ideas into experiences players can enjoy.</p>
+                <div class="founder-tags"><span>Gaming</span><span>Creative Ideas</span><span>Technology</span></div>
+                <details class="founder-details">
+                    <summary>Explore Profile <span>↗</span></summary>
+                    <div class="details-content">
+                        <p>As a co-founder, Rishit is part of the vision, planning and creative journey behind VEXORA. The goal is to keep learning, building and pushing the platform forward.</p>
+                        <div class="social-links">
+                            <!-- Replace # with actual profile links -->
+                            <a href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                            <a href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                        </div>
+                    </div>
+                </details>
+            </article>
+
+            <article class="founder-card reveal">
+                <div class="founder-topline"><span>02 / FOUNDING TEAM</span><b>CO-FOUNDER</b></div>
+                <div class="founder-avatar alt"><span>PK</span></div>
+                <h3>Prashant Kumar</h3>
+                <p class="founder-role">Co-Founder of VEXORA</p>
+                <p class="founder-bio">Building VEXORA with a shared ambition to explore game development, bring creative concepts to life and create memorable gaming experiences.</p>
+                <div class="founder-tags"><span>Gaming</span><span>Innovation</span><span>Game Development</span></div>
+                <details class="founder-details">
+                    <summary>Explore Profile <span>↗</span></summary>
+                    <div class="details-content">
+                        <p>As a co-founder, Prashant is part of the ideas, planning and development journey that shapes VEXORA. The vision is to build something creative and keep improving with every project.</p>
+                        <div class="social-links">
+                            <!-- Replace # with actual profile links -->
+                            <a href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                            <a href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                        </div>
+                    </div>
+                </details>
+            </article>
+        </div>
+
+        <div class="about-ending reveal"><span></span><p>TWO FOUNDERS. ONE VISION. BUILT TO GO BEYOND.</p><span></span></div>
+    </section>
+</main>
+
+<!-- GAME PLAYER -->
+<section id="playerPage" class="player-page" hidden>
+    <button class="back-button" data-act="home">← Back to Games</button>
+    <div class="player-title">
+        <div>
+            <span class="eyebrow">NOW PLAYING</span>
+            <h1 id="playerTitle">Game Title</h1>
+        </div>
+        <button class="primary-button" data-act="fullscreen">⛶ Fullscreen</button>
+    </div>
+    <div class="game-screen" id="gameScreen">
+        <div class="game-placeholder"><div>🎮</div><p>Your game will appear here.</p></div>
+    </div>
+    <div class="player-info">
+        <div>
+            <h2 id="playerDescription">Game description</h2>
+            <p id="playerCategory"></p>
+            <p id="playerInstructions"></p>
+        </div>
+        <a id="openTab" class="secondary-button" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+        <button class="secondary-button" data-act="restart">↻ Restart</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <a href="#" class="logo" data-act="home"><img src="logo.png" alt="Vexora logo"><span>VEXORA</span></a>
+    
+    <span>CREATED BY RISHIT RAVI &amp; PRASHANT KUMAR</span>
+    <span>PLAY BEYOND LIMITS.</span>
+</footer>
+
+<script src="games.js"></script>
+<script src="script.js"></script>
+<script src="preloader.js"></script>
+</body>
+</html>

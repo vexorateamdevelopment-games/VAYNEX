@@ -1,0 +1,25 @@
+# Secrets - never commit
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Vercel / tooling
+.vercel
+node_modules/
+npm-debug.log*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Old copies and raw files (keep the repo clean)
+*_1.*
+*_old.*
+Screenshot*.png
+*.psd
+*.zip
