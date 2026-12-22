@@ -1,4 +1,4 @@
-/* VEXORA CINEMATIC PRELOADER - real progress, no dependencies */
+/* VAYNEX CINEMATIC PRELOADER - real progress, no dependencies */
 (function () {
     var root = document.documentElement;
     var pre = document.getElementById("vxPre");
@@ -11,7 +11,7 @@
 
     /* Build the brand name letter by letter */
     var nameEl = pre.querySelector(".vx-name");
-    var NAME = pre.getAttribute("data-name") || "VEXORA";
+    var NAME = pre.getAttribute("data-name") || "VAYNEX";
     NAME.split("").forEach(function (ch, i) {
         var s = document.createElement("span");
         s.textContent = ch;

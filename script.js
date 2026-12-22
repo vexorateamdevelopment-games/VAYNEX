@@ -1,5 +1,5 @@
 /* ==========================================
-   VEXORA - MAIN JAVASCRIPT
+   VAYNEX - MAIN JAVASCRIPT
    Play Beyond Limits.
 ========================================== */
 
@@ -252,4 +252,4 @@ document.addEventListener("click", e => {
 });
 
 renderGames();
-console.log("VEXORA website loaded successfully!");
+console.log("VAYNEX website loaded successfully!");

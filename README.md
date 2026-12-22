@@ -1,4 +1,4 @@
-# VEXORA - Play Beyond Limits
+# VAYNEX - Play Beyond Limits
 
 ## Run locally (VS Code Live Server)
 1. Install the "Live Server" extension (Ritwick Dey) in VS Code.

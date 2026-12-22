@@ -1,4 +1,4 @@
-/* VEXORA - Play Beyond Limits. */
+/* VAYNEX - Play Beyond Limits. */
 :root{--bg:#03060f;--cyan:#27b8ff;--cyan2:#5be3ff;--violet:#7b5cff;--text:#e8f1ff;--muted:#8aa0c2;--glass:rgba(14,24,48,.55);--line:rgba(80,170,255,.18);--glow:0 0 24px rgba(39,184,255,.45)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;width:100%;max-width:100%;-webkit-text-size-adjust:100%}
