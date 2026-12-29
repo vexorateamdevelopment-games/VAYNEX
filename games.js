@@ -7,5 +7,12 @@ const GAMES = [
         instructions: "Click the game first. A/D move, W jump, J slash, K kick, L guard, I dash, E blast, P pause.",
         image: "vexoris-cover.jpg",
         link: "https://vexoris-two.vercel.app/"
+    },
+    {
+        title: "VAYCHESS",
+        category: "Puzzle",
+        description: "Challenge your mind, plan every move and master the art of chess.",
+        image: "vaychess-cover.jpg",
+        link: "https://vaychess.vercel.app"
     }
 ];
