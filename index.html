@@ -13,12 +13,6 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:site_name" content="VAYNEX">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJ2KR5CB"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,7 +86,7 @@
                 <button class="primary-button" data-act="games">Explore Games ↗</button>
             </div>
             <div class="hero-stats">
-                <div><strong id="gameCount">2</strong><small>GAMES</small></div>
+                <div><strong id="gameCount">0</strong><small>GAMES</small></div>
                 <div><strong>∞</strong><small>ADVENTURES</small></div>
                 <div><strong>100%</strong><small>GAMING</small></div>
             </div>
@@ -146,8 +140,8 @@
 
         <div class="empty-state" id="emptyState" hidden>
             <div class="empty-icon">🎮</div>
-            <h3 id="emptyTitle">Games Are Here!</h3>
-            <p id="emptyText">We're getting the Next games ready. Check back soon!.</p>
+            <h3 id="emptyTitle">Games coming soon!</h3>
+            <p id="emptyText">We're getting the first games ready. Check back soon.</p>
         </div>
     </section>
 
@@ -245,5 +239,9 @@
 <script src="games.js"></script>
 <script src="script.js"></script>
 <script src="preloader.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
